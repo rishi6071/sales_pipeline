@@ -2,7 +2,7 @@ import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
 import { DealTable } from './components/DealTable.jsx'
 import { MoveDialog } from './components/MoveDialog.jsx'
 import { Simulator } from './components/Simulator.jsx'
-import { PAGE_SIZE, OWNERS, STAGES, number, queryDeals, summarize } from './pipeline/deals.js'
+import { CURRENT_OWNER, PAGE_SIZE, OWNERS, STAGES, number, queryDeals, summarize } from './pipeline/deals.js'
 import { usePipeline } from './pipeline/usePipeline.js'
 
 const shortcuts = [
@@ -180,6 +180,13 @@ export default function App() {
         <div className="top-actions">
           {progress && <span className="sync-badge">Saving {number.format(progress.total)} {progress.total === 1 ? 'deal' : 'deals'}</span>}
           {!progress && report?.issues.length > 0 && <span className="sync-badge">{number.format(report.issues.length)} need attention</span>}
+          <span className="current-owner">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round">
+              <circle cx="12" cy="8" r="3" />
+              <path d="M6 19v-1a6 6 0 0 1 12 0v1" />
+            </svg>
+            {CURRENT_OWNER}
+          </span>
           <Simulator settings={pipeline.settings} onChange={pipeline.configure} onSimulate={pipeline.simulate} target={simTarget} />
         </div>
       </header>
